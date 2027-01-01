@@ -26,6 +26,7 @@ APK output: `app/build/outputs/apk/debug/app-debug.apk`.
 
 ## Architecture
 - Kotlin + Jetpack Compose Material 3
+- Launcher splash screen uses the AndroidX SplashScreen compatibility library for Android 12 and earlier devices.
 - `MainActivity.kt`: settings, home, preview and ringing UI, original vector-style Canvas landscapes
 - `AlarmEngine.kt`: AlarmManager.setAlarmClock, preferences, boot/time receiver and foreground media playback
 - `AlarmTimes.kt`: local-time scheduling calculation

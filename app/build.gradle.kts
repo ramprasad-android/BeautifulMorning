@@ -34,6 +34,7 @@ dependencies {
     implementation(project(":core:sensors"))
     implementation(project(":core:ads"))
     implementation(libs.activity)
+    implementation(libs.splashscreen)
     implementation(project(":core:designsystem"))
     implementation(project(":data:alarm"))
     implementation(project(":feature:home"))

@@ -54,6 +54,7 @@ Each row lists allowed direct project dependencies. Declare only those actually 
 ## Compose screen contract
 
 - Use Jetpack Compose and Material 3. In `<Name>Screen`, obtain the ViewModel with `hiltViewModel()`, collect state with `collectAsStateWithLifecycle()` and call `<Name>ScreenContent` with state and callbacks.
+- Implement app launch screens with the Android 12 SplashScreen API through `androidx.core:core-splashscreen`; call `installSplashScreen()` before `Activity.onCreate` and use its compatibility support for older and low-end devices.
 - Keep `<Name>ScreenContent` stateless and independent of Hilt, navigation controllers and repositories. Split it into focused composables. Hoist state to the lowest owner that needs it.
 - Order screen parameters as state first, required callbacks next, then optional parameters including `modifier: Modifier = Modifier`. Follow standard Compose names such as `onClick`, `value` and `onValueChange`.
 - Every reusable UI composable accepts a Modifier and applies it once to its root. Use `rememberSaveable` for small UI-only state that should survive recreation.
