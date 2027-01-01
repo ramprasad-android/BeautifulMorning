@@ -1,0 +1,30 @@
+android {
+    compileSdk = 35
+    defaultConfig { minSdk = 28 }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+    kotlinOptions { jvmTarget = '17' }
+}
+
+def catalog = extensions.getByType(VersionCatalogsExtension).named('libs')
+def lib = { name -> catalog.findLibrary(name).get() }
+dependencies {
+    testImplementation lib('junit')
+    if (plugins.hasPlugin('org.jetbrains.kotlin.plugin.compose')) {
+        android.buildFeatures.compose = true
+        implementation platform(lib('bom'))
+        ['ui', 'foundation', 'material', 'preview'].each { implementation lib(it) }
+        debugImplementation lib('tooling')
+    }
+    if (plugins.hasPlugin('com.google.dagger.hilt.android')) {
+        implementation lib('hilt')
+        kapt lib('compiler')
+    }
+    if (project.path.startsWith(':feature:')) {
+        implementation project(':core:designsystem')
+        implementation project(':data:alarm')
+        ['runtime', 'viewmodel', 'hiltCompose'].each { implementation lib(it) }
+    }
+}

@@ -29,7 +29,7 @@ APK output: `app/build/outputs/apk/debug/app-debug.apk`.
 - `MainActivity.kt`: settings, home, preview and ringing UI, original vector-style Canvas landscapes
 - `AlarmEngine.kt`: AlarmManager.setAlarmClock, preferences, boot/time receiver and foreground media playback
 - `AlarmTimes.kt`: local-time scheduling calculation
-- `AlarmTimesTest.kt`: four JVM tests for tomorrow and daylight-saving handling
+  - `AlarmTimesTest.kt`: four JVM tests for tomorrow and daylight-saving handling
 
 ## Manual device checks
 - Set alarm for two minutes ahead; leave app and lock screen.

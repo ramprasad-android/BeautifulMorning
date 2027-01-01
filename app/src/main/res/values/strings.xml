@@ -1,0 +1,17 @@
+<resources>
+    <string name="app_name">Beautiful Morning</string>
+    <string name="exact_required">Allow exact alarms, then enable your alarm.</string>
+    <string name="notifications_required">Enable notifications to dismiss your alarm.</string>
+    <string name="failed">Alarm could not be scheduled.</string>
+    <string name="channel">Wake-up alarms</string>
+    <string name="channel_description">Alarm ringing and wake-up controls</string>
+    <string name="title">Good morning!</string>
+    <string name="message">A beautiful new day is waiting for you.</string>
+    <string name="snooze">Snooze 5 min</string>
+    <string name="dismiss">Dismiss</string>
+    <string name="tone_unavailable">Alarm sound unavailable on this device.</string>
+    <string name="no_sensor">This device has no step sensor. Use manual dismissal.</string>
+    <string name="motion_denied">Allow physical activity access to enable walking.</string>
+    <string name="walk_progress">Walk to dismiss · %1$d of %2$d steps</string>
+    <string name="snooze_failed">Could not snooze. Check exact alarm access.</string>
+</resources>

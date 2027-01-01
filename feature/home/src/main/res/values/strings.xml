@@ -1,0 +1,27 @@
+<resources>
+    <string name="countdown">Next alarm in %1$dh %2$dm</string>
+    <string name="set_up_your_wake_up_alarm">Set up your wake-up alarm</string>
+    <string name="allow_exact_alarms">Allow exact alarms</string>
+    <string name="allow_alarm_notifications">Allow alarm notifications</string>
+    <string name="allow_full_screen_wake_up">Allow full-screen wake-up</string>
+    <string name="your_alarm">Your alarm</string>
+    <string name="snoozed">Snoozed</string>
+    <string name="on">On</string>
+    <string name="off">Off</string>
+    <string name="every_day">Every day</string>
+    <string name="once">Once</string>
+    <string name="repeat_daily">Repeat daily</string>
+    <string name="make_mornings_a_habit">Make mornings a habit</string>
+    <string name="set_alarm">Set alarm</string>
+    <string name="morning_mood">Morning mood</string>
+    <string name="preview_wake_up_screen">Preview wake-up screen</string>
+    <string name="beautiful_morning">Beautiful Morning</string>
+    <string name="good_morning">Good morning</string>
+    <string name="good_afternoon">Good afternoon</string>
+    <string name="good_evening">Good evening</string>
+    <string name="selected">✓</string>
+    <string name="alarm_tone">Alarm sound</string>
+    <string name="default_tone">Default alarm sound</string>
+    <string name="walk">Walk to dismiss</string>
+    <string name="walk_detail">Carry your phone for 10 steps to stop the alarm.</string>
+</resources>

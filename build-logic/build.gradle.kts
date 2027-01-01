@@ -1,0 +1,1 @@
+plugins { `groovy-gradle-plugin` }
