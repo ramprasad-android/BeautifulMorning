@@ -11,8 +11,8 @@ android {
     namespace = "com.beautifulmorning.alarm"
     defaultConfig {
         applicationId = "com.beautifulmorning.alarm"
-        targetSdk = 35
-        versionCode = 1
+        targetSdk = 36
+        versionCode = providers.gradleProperty("PLAY_VERSION_CODE").map { it.toInt() }.getOrElse(1)
         versionName = "1.0"
     }
     buildTypes {
@@ -24,7 +24,7 @@ android {
         getByName("release") {
             val appId = providers.gradleProperty("ADMOB_APP_ID").orNull
             val bannerId = providers.gradleProperty("ADMOB_HOME_BANNER_ID").orNull
-            manifestPlaceholders["admobAppId"] = appId ?: sampleApp
+            manifestPlaceholders["admobAppId"] = appId?.takeIf { it.isNotBlank() } ?: sampleApp
             resValue("string", "home_banner_id", if (appId.isNullOrBlank() || bannerId.isNullOrBlank()) "disabled" else bannerId)
         }
     }

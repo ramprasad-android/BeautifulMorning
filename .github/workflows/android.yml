@@ -1,0 +1,87 @@
+name: Android CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+      - name: Install Android SDK packages
+        run: sdkmanager 'platforms;android-36' 'build-tools;35.0.0'
+      - name: Test and build release bundle
+        env:
+          VERSION_OFFSET: ${{ vars.PLAY_VERSION_OFFSET || '1' }}
+          ORG_GRADLE_PROJECT_ADMOB_APP_ID: ${{ vars.ADMOB_APP_ID }}
+          ORG_GRADLE_PROJECT_ADMOB_HOME_BANNER_ID: ${{ vars.ADMOB_HOME_BANNER_ID }}
+        run: |
+          set -euo pipefail
+          [[ "$VERSION_OFFSET" =~ ^[0-9]{1,10}$ ]]
+          code=$((10#$VERSION_OFFSET + GITHUB_RUN_NUMBER))
+          (( code > 0 && code <= 2100000000 ))
+          echo "Building version code $code"
+          ./gradlew --no-daemon testDebugUnitTest :app:bundleRelease -PPLAY_VERSION_CODE="$code"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: unsigned-release
+          path: app/build/outputs/bundle/release/app-release.aab
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    environment: production
+    concurrency:
+      group: play-production
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: unsigned-release
+      - name: Sign and verify the bundle with the Play upload key
+        env:
+          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+          ALIAS: ${{ secrets.ALIAS }}
+          KEY_STORE_PASSWORD: ${{ secrets.KEY_STORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          : "${SIGNING_KEY:?Missing SIGNING_KEY}" "${ALIAS:?Missing ALIAS}"
+          : "${KEY_STORE_PASSWORD:?Missing KEY_STORE_PASSWORD}" "${KEY_PASSWORD:?Missing KEY_PASSWORD}"
+          key=$(mktemp "$RUNNER_TEMP/upload.XXXXXX")
+          trap 'rm -f "$key"' EXIT
+          printf '%s' "$SIGNING_KEY" | base64 --decode > "$key"
+          jarsigner -keystore "$key" -storepass:env KEY_STORE_PASSWORD -keypass:env KEY_PASSWORD \
+            -signedjar signed-release.aab app-release.aab "$ALIAS"
+          jarsigner -verify -strict -keystore "$key" -storepass:env KEY_STORE_PASSWORD signed-release.aab "$ALIAS"
+      - name: Publish signed bundle to Google Play production
+        uses: r0adkll/upload-google-play@e738b9dd8f2476ea806d921b64aacd24f34515a5 # v1
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.SERVICE_ACCOUNT_JSON_PLAIN_TEXT }}
+          packageName: com.beautifulmorning.alarm
+          releaseFiles: signed-release.aab
+          track: production
+          status: completed
