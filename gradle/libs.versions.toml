@@ -18,6 +18,7 @@ consent = "com.google.android.ump:user-messaging-platform:3.2.0"
 junit = "junit:junit:4.13.2"
 bom = "androidx.compose:compose-bom:2024.12.01"
 activity = "androidx.activity:activity-compose:1.10.0"
+splashscreen = "androidx.core:core-splashscreen:1.0.1"
 ui = { module = "androidx.compose.ui:ui" }
 foundation = { module = "androidx.compose.foundation:foundation" }
 material = { module = "androidx.compose.material3:material3" }
