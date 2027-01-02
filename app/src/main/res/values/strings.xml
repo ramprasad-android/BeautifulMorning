@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Beautiful Morning</string>
+    <string name="app_name">Good Morning Alarm</string>
     <string name="exact_required">Allow exact alarms, then enable your alarm.</string>
     <string name="notifications_required">Enable notifications to dismiss your alarm.</string>
     <string name="failed">Alarm could not be scheduled.</string>
@@ -14,4 +14,6 @@
     <string name="motion_denied">Allow physical activity access to enable walking.</string>
     <string name="walk_progress">Walk to dismiss · %1$d of %2$d steps</string>
     <string name="snooze_failed">Could not snooze. Check exact alarm access.</string>
+    <string name="privacy_title">Privacy policy</string>
+    <string name="privacy_text">Good Morning Alarm stores alarm times, repeat and snooze settings, your chosen sound and theme, and your walking preference on this device. It uses notifications and full-screen alerts to ring your alarm. Alarm controls may appear on the lock screen.\n\nIf you enable Walk to dismiss, the app uses physical activity permission to count steps during the alarm. Step counts stay in memory on your device and are discarded when ringing ends. You can switch this off in the app or revoke permission in Android settings.\n\nThe app does not upload your alarm settings or step counts. Clear app storage or uninstall to delete saved settings and cancel alarms. No account is required.\n\nFor privacy questions, contact the developer using the support email on the Good Morning Alarm Google Play listing.</string>
 </resources>

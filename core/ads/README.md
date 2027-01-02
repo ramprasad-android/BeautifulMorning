@@ -2,13 +2,13 @@
 
 ## Gradle setup
 
-Copy this directory into the same path in the new project, register it in `settings.gradle.kts` and add the project dependency below to the host. This is an Android library with no project dependencies. Its build script uses the host version catalog and `morning.android` convention plugin. Reuse the root build logic or substitute the receiving project’s equivalent Android library conventions for SDK, JVM and test settings. This project uses compile SDK 36, min SDK 28 and JVM 17.
+Copy this directory into the same path in the new project, register it in `settings.gradle.kts` and add the project dependency below to the host. This is an Android library with no project dependencies. Its build script uses the host version catalog and `goodmorningalarm.android` convention plugin. Reuse the root build logic or substitute the receiving project’s equivalent Android library conventions for SDK, JVM and test settings. This project uses compile SDK 36, min SDK 28 and JVM 17.
 
 Use `implementation(project(":core:ads"))`. The plugin aliases are `library`, `android` and `compose`. Enable Compose with Material 3 and Foundation. Copy the `ads`, `consent` and `coroutines` catalog aliases or map them to the receiving project’s equivalents.
 
 ## Integration
 
-Define the AdMob app ID in the host application manifest using a build-type placeholder.
+The library manifest contributes the following metadata to the host. Supply the placeholder in each build type that includes the library.
 
 ```xml
 <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID"

@@ -4,13 +4,23 @@ plugins {
     alias(libs.plugins.compose)
     alias(libs.plugins.kapt)
     alias(libs.plugins.hilt)
-    id("morning.android")
+    id("goodmorningalarm.android")
+}
+
+// Exclude the entire advertising SDK from unconfigured production builds.
+val productionAppId = providers.gradleProperty("ADMOB_APP_ID").orNull?.trim().orEmpty()
+val productionBannerId = providers.gradleProperty("ADMOB_HOME_BANNER_ID").orNull?.trim().orEmpty()
+val releaseAds = productionAppId.isNotEmpty() && productionBannerId.isNotEmpty()
+if (releaseAds) {
+    require(productionAppId.matches(Regex("ca-app-pub-[0-9]{16}~[0-9]{10}")))
+    require(productionBannerId.matches(Regex("ca-app-pub-[0-9]{16}/[0-9]{10}")))
+    require(listOf(productionAppId, productionBannerId).none { it.startsWith("ca-app-pub-3940256099942544") })
 }
 
 android {
-    namespace = "com.beautifulmorning.alarm"
+    namespace = "online.ramprasad.goodmorningalarm"
     defaultConfig {
-        applicationId = "com.beautifulmorning.alarm"
+        applicationId = "online.ramprasad.goodmorningalarm"
         targetSdk = 36
         versionCode = providers.gradleProperty("PLAY_VERSION_CODE").map { it.toInt() }.getOrElse(1)
         versionName = "1.0"
@@ -22,17 +32,22 @@ android {
             resValue("string", "home_banner_id", "ca-app-pub-3940256099942544/6300978111")
         }
         getByName("release") {
-            val appId = providers.gradleProperty("ADMOB_APP_ID").orNull
-            val bannerId = providers.gradleProperty("ADMOB_HOME_BANNER_ID").orNull
-            manifestPlaceholders["admobAppId"] = appId?.takeIf { it.isNotBlank() } ?: sampleApp
-            resValue("string", "home_banner_id", if (appId.isNullOrBlank() || bannerId.isNullOrBlank()) "disabled" else bannerId)
+            if (releaseAds) {
+                manifestPlaceholders["admobAppId"] = productionAppId
+                resValue("string", "home_banner_id", productionBannerId)
+            }
         }
+    }
+    sourceSets {
+        getByName("debug").java.srcDir("src/withAds/java")
+        getByName("release").java.srcDir(if (releaseAds) "src/withAds/java" else "src/withoutAds/java")
     }
 }
 
 dependencies {
     implementation(project(":core:sensors"))
-    implementation(project(":core:ads"))
+    debugImplementation(project(":core:ads"))
+    if (releaseAds) releaseImplementation(project(":core:ads"))
     implementation(libs.activity)
     implementation(libs.splashscreen)
     implementation(project(":core:designsystem"))

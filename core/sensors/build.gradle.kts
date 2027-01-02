@@ -1,7 +1,7 @@
 plugins {
     alias(libs.plugins.library)
     alias(libs.plugins.android)
-    id("morning.android")
+    id("goodmorningalarm.android")
 }
 
 android {

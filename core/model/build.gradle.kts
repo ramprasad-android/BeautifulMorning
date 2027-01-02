@@ -1,10 +1,10 @@
 plugins {
     alias(libs.plugins.library)
     alias(libs.plugins.android)
-    id("morning.android")
+    id("goodmorningalarm.android")
 }
 
 android {
-    namespace = "com.beautifulmorning.alarm.core.model"
+    namespace = "online.ramprasad.goodmorningalarm.core.model"
 }
 

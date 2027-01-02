@@ -4,3 +4,11 @@
 local.properties
 **/build/
 *.iml
+
+.scratch/
+*.jks
+*.keystore
+*.p12
+keystore.properties
+
+/releases/

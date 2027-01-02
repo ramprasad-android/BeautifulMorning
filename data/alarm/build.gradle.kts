@@ -3,11 +3,11 @@ plugins {
     alias(libs.plugins.android)
     alias(libs.plugins.kapt)
     alias(libs.plugins.hilt)
-    id("morning.android")
+    id("goodmorningalarm.android")
 }
 
 android {
-    namespace = "com.beautifulmorning.alarm.data.alarm"
+    namespace = "online.ramprasad.goodmorningalarm.data.alarm"
 }
 
 dependencies {

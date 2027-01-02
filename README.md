@@ -1,4 +1,4 @@
-# Beautiful Morning
+# Good Morning Alarm
 
 A small, offline Android alarm clock with illustrated morning landscapes, uplifting original quotes and a simple wake-up flow.
 
@@ -12,7 +12,7 @@ A small, offline Android alarm clock with illustrated morning landscapes, uplift
 - A silent preview of the wake-up screen.
 
 ## Open and run on Mac
-1. Extract the ZIP, then open the `BeautifulMorning` folder in Android Studio.
+1. Extract the ZIP, then open the `GoodMorningAlarm` folder in Android Studio.
 2. Install Android SDK 35 and select JDK 17 under Gradle settings. Use Gradle 8.9 (AGP 8.7.3). The Gradle wrapper is included; sync to download dependencies.
 3. Choose an Android 9 (API 28) or newer emulator or device. Click Run.
 4. Grant notifications, alarms & reminders if prompted, and full-screen wake-up access for Android 14+ if disabled.
